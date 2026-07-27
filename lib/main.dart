@@ -9,7 +9,16 @@ class MainApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(home: Scaffold(body: DirectorioHorizontal()));
+    return MaterialApp(
+      home: Scaffold(
+        appBar: AppBar(
+          title: Text("Directorio ISTLT fotos"),
+          backgroundColor: Colors.blueAccent,
+          foregroundColor: Colors.amber,
+        ),
+        body: DirectorioHorizontal(),
+      ),
+    );
   }
 }
 
@@ -21,6 +30,7 @@ class DirectorioHorizontal extends StatefulWidget {
 }
 
 class _DirectorioHorizontalState extends State<DirectorioHorizontal> {
+  bool feliz = true;
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -64,7 +74,7 @@ class _DirectorioHorizontalState extends State<DirectorioHorizontal> {
             ),
           ),
         ),
-        Divider(color: Colors.blue),
+        Divider(),
         Expanded(
           child: ListView(
             children: [
@@ -72,49 +82,46 @@ class _DirectorioHorizontalState extends State<DirectorioHorizontal> {
                 leading: Icon(Icons.person, color: Colors.blue),
                 title: Text("Ing. Isrrael Zurita"),
                 subtitle: Text("Desarrollo de Aplicaciones Web"),
-                trailing: Icon(
-                  Icons.star,
-                  color: const Color.fromARGB(255, 162, 210, 240),
-                ),
+                trailing: Icon(Icons.sentiment_satisfied, color: Colors.yellow),
               ),
               Divider(),
               ListTile(
                 leading: Icon(Icons.person, color: Colors.blue),
                 title: Text("Ing. Angel Novillo"),
                 subtitle: Text("Desarrollo de Aplicaciones Web"),
-                trailing: Icon(
-                  Icons.star,
-                  color: const Color.fromARGB(255, 162, 210, 240),
-                ),
+                trailing: Icon(Icons.sentiment_satisfied, color: Colors.yellow),
               ),
               Divider(),
               ListTile(
                 leading: Icon(Icons.person, color: Colors.blue),
                 title: Text("Ing. Cecilia Naula"),
                 subtitle: Text("Desarrollo de Aplicaciones Web"),
-                trailing: Icon(
-                  Icons.star,
-                  color: const Color.fromARGB(255, 162, 210, 240),
-                ),
+                trailing: Icon(Icons.sentiment_satisfied, color: Colors.yellow),
               ),
               Divider(),
               ListTile(
                 leading: Icon(Icons.person, color: Colors.blue),
                 title: Text("Ing. Isrrael Zurita"),
                 subtitle: Text("Desarrollo de Aplicaciones Web"),
-                trailing: Icon(
-                  Icons.star,
-                  color: const Color.fromARGB(255, 162, 210, 240),
-                ),
+                trailing: Icon(Icons.sentiment_satisfied, color: Colors.yellow),
               ),
               Divider(),
               ListTile(
                 leading: Icon(Icons.person, color: Colors.blue),
                 title: Text("Ing. Angel Novillo"),
                 subtitle: Text("Desarrollo de Aplicaciones Web"),
-                trailing: Icon(
-                  Icons.star,
-                  color: const Color.fromARGB(255, 162, 210, 240),
+                trailing: IconButton(
+                  onPressed: () {
+                    setState(() {
+                      feliz = !feliz;
+                    });
+                  },
+                  icon: Icon(
+                    feliz
+                        ? Icons.sentiment_satisfied
+                        : Icons.sentiment_dissatisfied,
+                    color: feliz ? Colors.yellow : Colors.red,
+                  ),
                 ),
               ),
               Divider(),
@@ -122,40 +129,28 @@ class _DirectorioHorizontalState extends State<DirectorioHorizontal> {
                 leading: Icon(Icons.person, color: Colors.blue),
                 title: Text("Ing. Cecilia Naula"),
                 subtitle: Text("Desarrollo de Aplicaciones Web"),
-                trailing: Icon(
-                  Icons.star,
-                  color: const Color.fromARGB(255, 162, 210, 240),
-                ),
+                trailing: Icon(Icons.sentiment_satisfied, color: Colors.yellow),
               ),
               Divider(),
               ListTile(
                 leading: Icon(Icons.person, color: Colors.blue),
                 title: Text("Ing. Isrrael Zurita"),
                 subtitle: Text("Desarrollo de Aplicaciones Web"),
-                trailing: Icon(
-                  Icons.star,
-                  color: const Color.fromARGB(255, 162, 210, 240),
-                ),
+                trailing: Icon(Icons.sentiment_satisfied, color: Colors.yellow),
               ),
               Divider(),
               ListTile(
                 leading: Icon(Icons.person, color: Colors.blue),
                 title: Text("Ing. Angel Novillo"),
                 subtitle: Text("Desarrollo de Aplicaciones Web"),
-                trailing: Icon(
-                  Icons.star,
-                  color: const Color.fromARGB(255, 162, 210, 240),
-                ),
+                trailing: Icon(Icons.sentiment_satisfied, color: Colors.yellow),
               ),
               Divider(),
               ListTile(
                 leading: Icon(Icons.person, color: Colors.blue),
                 title: Text("Ing. Cecilia Naula"),
                 subtitle: Text("Desarrollo de Aplicaciones Web"),
-                trailing: Icon(
-                  Icons.star,
-                  color: const Color.fromARGB(255, 162, 210, 240),
-                ),
+                trailing: Icon(Icons.sentiment_satisfied, color: Colors.yellow),
               ),
               Divider(),
             ],
